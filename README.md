@@ -1,185 +1,102 @@
-# PowerOutageMap GridFeed — SEO Strategy & Traffic Plan
+# PowerOutageMap Grid Feed
 
-**Repo:** [disasterdb/poweroutagemap_gridfeed](https://github.com/disasterdb/poweroutagemap_gridfeed)  
-**Related:** [poweroutagemap.live](https://poweroutagemap.live), live delta feed at `https://geocolour.b-cdn.net/poweroutage/outages-changes.json`  
-**Status:** English-first. Language expansions (PT/ES) later once volume is proven.  
+**Repo:** [disasterdb/poweroutagemap_gridfeed](https://github.com/disasterdb/poweroutagemap_gridfeed)
+**Product:** a section of [PowerOutageMap.live](https://poweroutagemap.live), not its own site.
+**Source scan:** `https://geocolour.b-cdn.net/poweroutage/outages-changes.json`
+**Status:** English edition built. Portuguese and Spanish later, after English volume is real.
 **Last updated:** 2026-12-14
 
-## Unique Differentiator
+Grid Feed answers “what just changed, and is power coming back?”
+The map answers “who is still out?” Those two intents do not share titles.
 
-Competitors (PowerOutage.us, MassOutage, PowerOutageTracker, Outage Pro, PowerOutageMap.live maps, etc.) primarily surface **current** customer counts and geographic maps.
+## Keyword split
 
-**GridFeed is different:** it is built on discrete **5-minute delta events** from the changes feed:
+| Intent | PowerOutageMap.live owns | Grid Feed owns |
+| --- | --- | --- |
+| Head question | Where is power out right now? | What just changed, and is it coming back? |
+| Modifiers | map, near me, current outages, customers without power | updates, newly out, restored, last 24 hours, this week, RSS, alerts |
+| Utility | `[utility] outage map`, `[utility] outage status` | region change log linked from the utility, not a fake utility delta |
+| Cross-link | “See latest restorations on Grid Feed” | “View the live map” |
 
-- `type`: `new` vs `restored`
-- Absolute and net `delta` (customers)
-- Level: region / county
-- Place / country rollups
-- Persistent 5-minute **cycles** with stable URLs
+Do not rank Grid Feed pages for “power outage map.” PowerOutage.us already owns that cluster (~60.5k monthly for “power outage map,” ~90.5k for “power outage,” Nov 2026 SEMrush-style figures). Grid Feed takes the update and restoration queries those map pages do not answer.
 
-This lets us own language around *changes*, *updates*, *restorations*, *what just happened*, and *biggest movers* instead of competing head-on for pure map queries.
+### Queries this section is written for
 
-During storms or large events the feed already shows large absolute moves (e.g. 100k+ in Brazilian regions). That is high-value, shareable, and SEO-friendly content.
+- live power outage updates
+- new power outages right now
+- power restored today / power restored in [place]
+- power outage updates in the last 24 hours
+- power outage updates this week
+- power outage updates by county and region
+- power outage updates in [place]
+- power outage RSS feed / live power outage alerts
 
-## Keyword Strategy (English First)
+“Restored” always means a drop in customers out. It is not a bill, and the feed has no estimated restoration time. Pair the word with outage, customers, or the place so it does not attract billing searches.
 
-### High-volume terms we can still capture (place / country / dashboard pages)
+Planned outages and public-safety shutoffs are not in the delta file. Do not publish those pages until the feed has that field.
 
-Approximate US monthly volumes from public SEMrush-style data on poweroutage.us (Nov 2026):
+## What shipped
 
-| Keyword                  | Approx. volume | Intent          | Notes                                      |
-|--------------------------|----------------|-----------------|--------------------------------------------|
-| power outage             | ~90,500        | Informational / navigational | Core head term                    |
-| power outage map         | ~60,500        | Navigational    | Dominated by PowerOutage.us               |
-| power outages            | ~33,100        | Informational   |                                            |
-| map outages              | ~27,100        | Navigational    |                                            |
-| poweroutage              | ~12,100        | Navigational    |                                            |
-| us power outage map      | ~18,100        | Navigational    |                                            |
+Menu on the PowerOutageMap wordmark:
 
-Longer local and near-me variants are the real volume goldmine and convert better:
+| Group | Page | Title pattern |
+| --- | --- | --- |
+| Live | `/` | Live power outage updates |
+| Real time | `/newly-out` | New power outages right now |
+| Real time | `/restored` | Power restored today |
+| Window | `/window/24h` | Power outage updates in the last 24 hours |
+| Window | `/window/7d` | Power outage updates this week |
+| Place | `/locations` | Power outage updates by county and region |
+| Place | `/outages/[country]` | Power outage updates in [country] |
+| Place | `/outages/[country]/[region]/[place]` | Power outage updates in [place] |
+| Utility | `/utility` | Utility power outage updates |
+| Alerts | `/rss` and `/feed.xml` | Power outage RSS feed |
+| Archive | `/cycles`, `/cycles/[slug]` | 5-minute cycle pages |
 
-- `power outages near me`
-- `live power outages`
-- `current power outages`
-- `[city / state / county] power outage`
-- `is the power out in [place]`
-- `power outage [utility name]`
-- `how many customers without power in [place]`
+Also live: `sitemap.xml`, `robots.txt`, hreflang `en` and `x-default`, 14-day retention of deltas, and a live summary sentence on country and place pages (newly out, restored, net, then a link to the live map).
 
-### Delta- and update-specific terms (our edge)
+The utility page does not invent a utility name on a delta. It pairs each directory page with that region’s change log:
 
-These have lower competition because most sites only show static counts:
+| Utility map | Region updates |
+| --- | --- |
+| [Hydro One](https://poweroutagemap.live/utility/hydro-one) | Ontario |
+| [Alectra](https://poweroutagemap.live/utility/alectra-utilities) | Ontario |
+| [BC Hydro](https://poweroutagemap.live/utility/bc-hydro) | British Columbia |
+| [Hydro-Québec](https://poweroutagemap.live/utility/hydro-quebec) | Quebec |
+| [PG&E](https://poweroutagemap.live/utility/pge) | California |
+| [Con Edison](https://poweroutagemap.live/utility/con-edison) | New York |
+| [Oncor](https://poweroutagemap.live/utility/oncor) | Texas |
+| [UK Power Networks](https://poweroutagemap.live/utility/uk-power-networks) | United Kingdom |
+| [Energex](https://poweroutagemap.live/utility/energex) | Queensland |
+| [Ausgrid](https://poweroutagemap.live/utility/ausgrid) | New South Wales |
+| [ESB Networks](https://poweroutagemap.live/utility/esb-networks) | Ireland |
 
-- `power outage updates [region / country]`
-- `new power outages today`
-- `customers restored [place]`
-- `power restored in [area]`
-- `live grid feed`
-- `outage changes`
-- `biggest power outages today`
-- `power restoration progress`
-- `power outage cycle` / historical cycle pages
-- `live power grid status [state / region]`
+The full directory stays at [poweroutagemap.live/utilities](https://poweroutagemap.live/utilities).
 
-### Strong long-tail examples that convert
+## Data
 
-- `[region] power outage right now`
-- `power restored in [place] today`
-- `new power outages [country] [date]`
-- `customers restored [city] [date]`
-- `[utility] outage updates`
-- `why is the power out in [place]` (informational support)
+Each scan item is a place or region move. There is no utility, cause, planned flag, or restoration time.
 
-**Google Trends context (2025–2026):**
-- Ukraine: “power outage schedules” has ranked as the #1 yearly trending query for three consecutive years.
-- Spain 2025: “apagón España” was the top growing search in the Year in Search report.
-- Event-driven spikes (storms, large regional outages) dominate absolute search volume more than steady-state interest.
-
-Place pages, country pages, and individual cycle pages are the primary ranking targets. The live GridFeed dashboard is primarily for engagement, return visits, and social sharing.
-
-## Recommended Page Architecture
-
-| Route / type          | Purpose                              | SEO role                          | Example title pattern                                      |
-|-----------------------|--------------------------------------|-----------------------------------|------------------------------------------------------------|
-| `/` or `/grid`        | GridFeed realtime dashboard          | Engagement + brand                | Live Power Outage Changes — GridFeed                   |
-| `/locations`          | Location rollup / top movers         | Supporting                        | Top Power Outage Changes by Location                       |
-| `/cycles`             | Cycle index                          | Supporting                        | 5-Minute Power Outage Cycles                               |
-| `/cycles/[slug]`      | Individual 5-min cycle               | Crawlable event pages             | Power outage changes – 2026-12-14 21:13 UTC            |
-| `/outages/[country]`  | Country summary                      | High-volume + local               | [Country] Power Outage Updates & Changes                   |
-| `/outages/[place]`    | Place / region / county page         | Long-tail volume                  | [Place] Power Outages Right Now — Live Changes         |
-| `/feed.xml`           | RSS of latest deltas                 | Syndication + crawl               | —                                                          |
-
-Internal linking rules:
-- Dashboard → top places and current cycle
-- Place pages → recent cycles that affected them + live dashboard
-- Cycle pages → every place that moved in that window
-- Country pages → top places + recent cycles
-
-Use hreflang `en` / `x-default` on all English pages. Keep 14-day (or longer) cycle retention so URLs stay stable and can accumulate links.
-
-## GridFeed Realtime Dashboard (Flagship)
-
-**Yes — make this the strategic flagship page.**
-
-Recommended contents:
-- Live event stream (filterable by type: new / restored, country, level)
-- Location rollup / top movers cards
-- Recent 5-minute cycles with net delta
-- Biggest absolute moves in the current window
-- Clear deep links to place, country, and cycle pages
-- Optional: simple sparkline or net change indicator for the last N cycles
-
-Why it wins:
-- High engagement and return visits during events
-- Natural destination for the social bot and shares
-- Supports the static SEO pages via internal links
-- Differentiates the product: not just “who is out” but “what just changed”
-
-After launch: submit to IndexNow + Google Search Console, ensure sitemap includes cycles / places / countries.
-
-## Social Media Bot (High Leverage)
-
-Automated posting of major deltas is one of the fastest ways to drive both traffic and authority signals.
-
-### Suggested logic
-- **Major individual posts:** `|delta| ≥ 8,000–10,000` customers **or** top 2–3 movers in a cycle.
-- **Regional / time digests:** Morning and evening peaks, or every 2–3 cycles. Summarize net by country + top 5 places.
-
-Example post formats:
-```
-⚡ +12.4k new out in Paraná, Brazil · −45k restored elsewhere
-Net −4.6k this 5-min window
-Live GridFeed → https://…/cycles/2026-12-14-2113
-```
-
-```
-🌍 Top movers last hour
-1. BR-PR +125k
-2. US-NJ +1.5k
-3. …
-Full cycle → [link]
-```
-
-Every post should link to the relevant cycle page, place page, or the dashboard. This drives crawls, social proof, and potential backlinks.
-
-Later expansions:
-- Portuguese for Brazil (high data volume observed: “falta de energia”, “apagão”)
-- Spanish for high-interest markets
-
-Utilities such as Toronto Hydro already post automated large-outage alerts on X; we can do the same for any region present in the feed.
-
-## Priority Order
-
-1. **English GridFeed dashboard** + strengthen place / country / cycle pages (captures event-driven spikes)
-2. **Social bot** (major deltas + timed digests)
-3. **Language versions** (PT then ES) once English volume is proven
-
-## Data Notes
-
-The source feed is an array of change objects:
 ```json
 {
-  "ts": "2026-12-14T21:18:55.047Z",
-  "type": "restored",
-  "level": "region",
-  "id": "BR-PR",
-  "name": "BR-PR",
+  "ts": "2026-12-14T22:03:54.354Z",
+  "type": "new",
+  "level": "county",
+  "id": "BR:BR-PR:capitao leonidas marques",
+  "name": "Capitao Leonidas Marques",
+  "region": "BR-PR",
   "country": "BR",
-  "delta": -111633,
-  "message": "111,633 customers restored in BR-PR, BR"
+  "delta": 1265,
+  "message": "1,265 new customers out in Capitao Leonidas Marques, BR-PR"
 }
 ```
 
-Persistent storage (DB) of cycles for ~14 days enables stable, crawlable URLs and historical aggregates.
+`type` is `new` or `restored`. `level` is `county` or `region`. `delta` is signed. Stored cycles keep stable URLs for 14 days.
 
-## Next Steps
+## Not built yet
 
-- [ ] Finalize dashboard UI (event stream + rollup + cycles)
-- [ ] Ensure sitemap + RSS cover all generated pages
-- [ ] Implement bot with configurable thresholds and rate limits
-- [ ] Monitor Search Console for indexing of cycle and place pages
-- [ ] Expand keyword list with actual Search Console query data after launch
-
----
-
-*This document is the living SEO and product strategy for the GridFeed delta experience. Contributions welcome.*
+- Social posts for large moves (about 8–10k customers, or the top few in a cycle) and morning/evening digests. Every post links to the cycle or place page.
+- A utility field on the delta, which is what would allow real “[utility] power outage updates” pages.
+- Planned work and PSPS.
+- Portuguese, then Spanish, as separate pages with their own URLs. No thin translated copies of the English pages.
+- IndexNow and Search Console once this section is on the PowerOutageMap domain.
